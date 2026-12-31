@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVELUX - Premium Cars Worldwide</title>
+<meta name="google-site-verification" content="DPynt1rect3WezbOrUT8pPU10cf1gKW3z0uN88mroFk" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#080808;color:#fff}
+header{background:#000;padding:16px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #222;position:sticky;top:0;z-index:99}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px}.logo b{color:#C9A227}.logo small{display:block;font-size:9px;letter-spacing:5px;color:#888}
+nav button,nav a{background:transparent;color:#ddd;border:1px solid #333;padding:9px 16px;border-radius:30px;cursor:pointer;text-decoration:none;font-size:13px;font-weight:600}
+.hero{padding:70px 20px 40px;text-align:center;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.95)),url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1800&q=80') center/cover}
+.hero h1{font-size:46px}.hero h1 i{color:#C9A227;font-style:normal}
+.searchBox{max-width:720px;margin:22px auto 0;display:flex;gap:8px;flex-wrap:wrap;background:#fff;padding:10px;border-radius:14px}
+.searchBox input,.searchBox select{padding:13px;border-radius:10px;border:1px solid #ddd;flex:1;min-width:160px;color:#111}
+.searchBox button{background:#C9A227;border:none;padding:13px 22px;border-radius:10px;font-weight:800;cursor:pointer}
+.grid{max-width:1150px;margin:10px auto;padding:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.car{background:#fff;color:#111;border-radius:18px;overflow:hidden}.car img{width:100%;height:195px;object-fit:cover}
+.car-body{padding:15px}.badge{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:5px 3px}
+.price{font-size:20px;font-weight:900;color:#15803d;margin:7px 0}
+.car-body button{width:100%;padding:11px;border:none;border-radius:10px;background:#111;color:#fff;font-weight:700;cursor:pointer;margin-top:5px}
+.car-body button.green{background:#16a34a}
+.section{max-width:1150px;margin:20px auto;padding:0 15px}
+.card{background:#121212;padding:20px;border-radius:16px;border:1px solid #222;margin-bottom:14px}
+.card h3{color:#C9A227}.card input,.card select,.card textarea{width:100%;padding:11px;margin:6px 0;border-radius:9px;border:1px solid #333;background:#fff;color:#111}
+.card button{background:#C9A227;color:#000;border:none;padding:12px;width:100%;border-radius:9px;font-weight:800;cursor:pointer}
+.tools{max-width:1150px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:750px){.tools{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.loginGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:750px){.loginGrid{grid-template-columns:1fr}}
+.loginGrid div{background:#161616;border:1px solid #222;padding:18px;border-radius:14px;text-align:center}
+.loginGrid input{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:none}
+footer{text-align:center;padding:28px;color:#888;border-top:1px solid #222}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);justify-content:center;align-items:center;z-index:999;padding:15px}
+.modal>div{background:#fff;color:#111;padding:20px;border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.hidden{display:none!important}
+.currBar,.cat{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.currBar button{background:#fff;color:#111;border:none;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.currBar button.active{background:#C9A227}
+.cat button{background:rgba(255,255,255,.12);color:#fff;border:1px solid #555;padding:9px 16px;border-radius:20px;cursor:pointer}
+.cat button.active{background:#C9A227;color:#000}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DRIVE<b>LUX</b><small>PREMIUM CARS WORLDWIDE</small></div>
+<nav>
+<button type="button" onclick="showSection('home')">Home</button>
+<button type="button" onclick="showSection('cars')">Cars</button>
+<button type="button" onclick="showSection('login')">Login / Register</button>
+<button type="button" onclick="showSection('subs')">Subscription</button>
+<a href="https://wa.me/923001234567" target="_blank">WhatsApp</a>
+</nav>
+</header>
+
+<div class="hero">
+<p style="letter-spacing:4px;color:#C9A227;font-weight:800;font-size:11px">TRUSTED • VERIFIED • INTERNATIONAL</p>
+<h1>Find Your Dream Car.<br><i>Drive In Luxury.</i></h1>
+<p>Real Cars With Real Photos | Worldwide • Abroad Cars | Pakistan • UAE • UK • USA • Japan • Germany</p>
+<p style="color:#C9A227;font-weight:700">Ranking: Worldwide | Top Cars: International Premium Cars</p>
+<div class="currBar">
+<button type="button" id="btnPKR" class="active" onclick="setCurrency('PKR',this)">PKR Rs</button>
+<button type="button" id="btnUSD" onclick="setCurrency('USD',this)">USD $</button>
+<button type="button" id="btnAED" onclick="setCurrency('AED',this)">AED</button>
+<button type="button" id="btnGBP" onclick="setCurrency('GBP',this)">GBP £</button>
+</div>
+<div class="cat">
+<button type="button" class="active" onclick="filterCat('',this)">All Cars</button>
+<button type="button" onclick="filterCat('SUV',this)">SUV</button>
+<button type="button" onclick="filterCat('Sedan',this)">Sedan</button>
+<button type="button" onclick="filterCat('Sports',this)">Sports</button>
+<button type="button" onclick="filterCat('Luxury',this)">Luxury</button>
+</div>
+<div class="searchBox">
+<input id="searchInput" placeholder="Search car..." oninput="filterCars()">
+<select id="countryFilter" onchange="filterCars()"><option value="">All Countries</option><option>Worldwide</option><option>Pakistan</option><option>UAE</option><option>UK</option><option>USA</option><option>Japan</option><option>Germany</option></select>
+<button type="button" onclick="filterCars()">Search</button>
+</div>
+<p id="resultCount" style="margin-top:12px;font-weight:700">79 Cars Found</p>
+</div>
+
+<div class="section" id="homeSection">
+<h2>Featured Cars - Real Photos Only</h2>
+<div class="grid" id="carGrid"></div>
+</div>
+
+<div class="tools" id="toolsSection">
+<div class="card"><h3>VIN Check - 17 Digits</h3><input id="vinInput" placeholder="Enter 17 Digit VIN" maxlength="17"><button type="button" onclick="checkVIN()">Check VIN</button><p id="vinResult"></p></div>
+<div class="card"><h3>Finance Calculator</h3><input type="number" id="carPrice" placeholder="Car Price"><input type="number" id="downPay" placeholder="Down Payment"><select id="months"><option>12</option><option>24</option><option selected>36</option><option>48</option><option>60</option></select><button type="button" onclick="calcFinance()">Calculate</button><p id="financeResult"></p></div>
+</div>
+
+<div class="section hidden" id="subsSection"><h2>Subscription Packages</h2><div class="grid">
+<div class="card" style="text-align:center"><h3>Basic</h3><p><span class="planPrice" data-pkr="2000">Rs 2,000</span> / Month</p><button type="button" onclick="showSection('login')">Select Basic</button></div>
+<div class="card" style="text-align:center"><h3>Pro</h3><p><span class="planPrice" data-pkr="5000">Rs 5,000</span> / Month</p><button type="button" onclick="showSection('login')">Select Pro</button></div>
+<div class="card" style="text-align:center"><h3>Premium</h3><p><span class="planPrice" data-pkr="10000">Rs 10,000</span> / Month</p><button type="button" onclick="showSection('login')">Select Premium</button></div>
+</div></div>
+
+<div class="section hidden" id="loginSection"><h2>Login / Register</h2><div class="loginGrid">
+<div><h3>Buyer</h3><input id="bName" placeholder="Full Name"><input id="bEmail" placeholder="Email"><input id="bPass" type="password" placeholder="Password"><button type="button" onclick="registerUser('Buyer')" style="background:#16a34a;color:#fff;border:none;padding:11px;width:100%;border-radius:9px;font-weight:700">Register Buyer</button><p id="buyerMsg"></p></div>
+<div><h3>Seller / Dealer</h3><input id="sName" placeholder="Showroom Name"><input id="sEmail" placeholder="Email"><input id="sPass" type="password" placeholder="Password"><input id="sWhats" placeholder="WhatsApp"><button type="button" onclick="registerUser('Seller')" style="background:#1d4ed8;color:#fff;border:none;padding:11px;width:100%;border-radius:9px;font-weight:700">Register Seller</button><button type="button" onclick="showSellForm()" style="background:#C9A227;color:#000;border:none;padding:11px;width:100%;border-radius:9px;font-weight:700;margin-top:8px">+ Add Your Car</button><p id="sellerMsg"></p></div>
+<div><h3>Admin</h3><button type="button" onclick="location.href='admin.html'" style="background:#C9A227;color:#000;border:none;padding:12px;width:100%;border-radius:9px;font-weight:800">Admin Page</button></div>
+</div>
+<div class="card hidden" id="sellForm"><h3>Sell Your Car</h3><input id="sCarName" placeholder="Car Name"><input id="sCarPrice" placeholder="Price"><input id="sCarCountry" placeholder="Country"><input id="sCarImg" placeholder="Photo Link"><button type="button" onclick="submitCar()">Submit</button><p id="sellMsg"></p></div>
+</div>
+
+<footer><p><b style="color:#C9A227">DRIVELUX</b> - PREMIUM CARS WORLDWIDE</p><p>WhatsApp: +92 300 1234567</p><p>© 2027 DriveLux. All Rights Reserved.</p></footer>
+
+<div class="modal" id="carModal"><div><span style="float:right;cursor:pointer;font-size:22px" onclick="closeModal()">X</span><div id="modalContent"></div></div></div>
+
+<script>
+var whats="923001234567";
+var LINKS=["https://res.cloudinary.com/qd68gmgk/image/upload/v1797873320/2026_Kia_Sportage__-_BurlappCar.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705033/Lexus.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705033/Luxury_sports_sedan.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705032/Mercedes-Benz_E_CLASS.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705033/Mercedes-Benz_C-_CLASS.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705032/MG_5.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705032/MG_HS_SUV.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/Mitsubishi_Triton_Athlete_2024.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/MW.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705032/Sonata.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/Mitsubishi.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/Suzuki_CULTUS.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/Suzuki_JIMMY_JEEP.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705030/Suzuki_WEGON_-R.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/Nissan_SUNNY.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705030/Toyota_HILUX_PICKUP.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705030/Suzuki.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705030/Peugeot.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705029/Proton.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795791264/Volkswagen.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705029/Toyota_RIAZE.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705029/Santa_Fe.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905753/SEDAN.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705029/Tucson.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705036/BMW.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905737/62d5dfdf-fde8-4692-9faa-2af0f7686191.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905731/AQUA.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905732/porsche.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905732/audy.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905732/._Suzuki_Vitara.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905730/cybertruck.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905730/parado.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905730/Blue_Prado.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905730/jeep_wrangler.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905727/mclaren.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905728/koenigsegg.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905727/mercedes_g_wagon.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905727/land_rover_defender.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905725/mercedes-amg_gt.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905724/Toyota_Camry.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905723/Suzuki_Ignis.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905723/Suzuki_Alto_Works.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905723/Suzuki_Jimny.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905723/Toyota_Corolla_Cross.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905722/toyota_hilux.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905721/Toyota_Hiace.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905722/Suzuki_Khyber.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705031/Toyota_Fortuner.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905722/Suzuki_Liana.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905721/Toyota_Hilux_Revo.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905721/Toyota_Land_Cruiser_Prado.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905721/Suzuki_Vitara.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905720/wrangler_rubicon.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905720/Suzuki_Wagon_R.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905719/YARIS.avif","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905720/toyota_supra_mk4.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905719/Toyota_Passo.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905719/Toyota_Auris.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905719/Toyota_Vitz.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705029/Toyota_Yaris.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091856/FERRARI.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091864/CIVIC.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091851/LAND_CRUISER.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091851/KIA_SPORTAGE.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091851/lamborghini_2.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1795705036/BMW_M4.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091844/mercedes_BENZ.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091845/hybrid_cars.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091849/HONDA_CIVIC.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091653/MEHRAN.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091653/HYLUX.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091653/FORTUNER.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091653/kia-sportage-awd-2021.webp","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091653/BRV-HONDA.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091756/TOYOTA_SUPRA.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091758/TOYOTA_COROLLA.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091758/TOYOTA_COROLLA_ALTIS.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1794905737/SUZUKI_SWIFT.jpg","https://res.cloudinary.com/qd68gmgk/image/upload/v1793091767/TOYOTA_LANDCRUISER.jpg"];
+
+function getCat(name){
+  name=name.toLowerCase();
+  if(name.indexOf('sportage')>-1||name.indexOf('suv')>-1||name.indexOf('prado')>-1||name.indexOf('parado')>-1||name.indexOf('fortuner')>-1||name.indexOf('land')>-1||name.indexOf('jeep')>-1||name.indexOf('wrangler')>-1||name.indexOf('tucson')>-1||name.indexOf('santa')>-1||name.indexOf('defender')>-1||name.indexOf('g wagon')>-1||name.indexOf('jimny')>-1||name.indexOf('jimmy')>-1||name.indexOf('vitara')>-1||name.indexOf('cross')>-1||name.indexOf('hilux')>-1||name.indexOf('hylux')>-1||name.indexOf('triton')>-1) return 'SUV';
+  if(name.indexOf('ferrari')>-1||name.indexOf('lamborghini')>-1||name.indexOf('porsche')>-1||name.indexOf('mclaren')>-1||name.indexOf('koenigsegg')>-1||name.indexOf('supra')>-1||name.indexOf('amg')>-1||name.indexOf('m4')>-1||name.indexOf('cybertruck')>-1) return 'Sports';
+  if(name.indexOf('lexus')>-1||name.indexOf('mercedes')>-1||name.indexOf('bmw')>-1||name.indexOf('luxury')>-1||name.indexOf('audy')>-1) return 'Luxury';
+  return 'Sedan';
+}
+var cars=LINKS.map(function(img,i){
+  var name=img.split('/').pop().replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+  return {name:name,img:img,country:'Worldwide',year:2027,price:0,cat:getCat(name)};
+});
+var currentCat='',currentCurrency='PKR';
+var rates={PKR:1,USD:0.0036,AED:0.0132,GBP:0.0028};
+var symbols={PKR:'Rs ',USD:'$ ',AED:'AED ',GBP:'£ '};
+
+function formatPrice(p){return p?symbols[currentCurrency]+Math.round(p*rates[currentCurrency]).toLocaleString():'Price on WhatsApp';}
+
+function renderCars(list){
+  document.getElementById('resultCount').innerText=list.length+' Cars Found';
+  var html='';
+  for(var i=0;i<list.length;i++){
+    var c=list[i],idx=cars.indexOf(c);
+    html+='<div class="car"><img src="'+c.img+'"><div class="car-body"><h3>'+c.name+'</h3><span class="badge">Worldwide</span><span class="badge">2027</span><span class="badge">'+c.cat+'</span><div class="price">Price on WhatsApp</div><button type="button" onclick="viewCar('+idx+')">View Details</button><a href="https://wa.me/'+whats+'?text='+encodeURIComponent('Hello DriveLux Worldwide! I want: '+c.name)+'" target="_blank" style="display:block;text-align:center;padding:11px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;text-decoration:none;margin-top:5px">Buy on WhatsApp</a></div></div>';
+  }
+  document.getElementById('carGrid').innerHTML=html||'<p>No Cars Found</p>';
+}
+function filterCars(){
+  var q=document.getElementById('searchInput').value.toLowerCase();
+  var co=document.getElementById('countryFilter').value;
+  renderCars(cars.filter(function(c){
+    return c.name.toLowerCase().indexOf(q)>-1 && (!currentCat||c.cat===currentCat) && (!co||co==='Worldwide'||c.country===co);
+  }));
+  document.getElementById('homeSection').scrollIntoView({behavior:'smooth'});
+}
+function filterCat(c,btn){
+  currentCat=c;
+  var btns=document.querySelectorAll('.cat button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  if(btn) btn.classList.add('active');
+  filterCars();
+}
+function setCurrency(c,btn){
+  currentCurrency=c;
+  var btns=document.querySelectorAll('.currBar button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  if(btn) btn.classList.add('active');
+  var plans=document.querySelectorAll('.planPrice');
+  for(var j=0;j<plans.length;j++) plans[j].innerText=formatPrice(+plans[j].getAttribute('data-pkr'));
+  document.getElementById('resultCount').innerText=cars.length+' Cars Found - '+c;
+}
+function viewCar(i){
+  var c=cars[i];
+  document.getElementById('modalContent').innerHTML='<img src="'+c.img+'" style="width:100%"><h2>'+c.name+'</h2><p>Worldwide | 2027 | '+c.cat+'</p><a href="https://wa.me/'+whats+'?text='+encodeURIComponent('Hello DriveLux Worldwide! I want: '+c.name)+'" target="_blank" style="display:block;text-align:center;background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none">WhatsApp</a>';
+  document.getElementById('carModal').style.display='flex';
+}
+function closeModal(){document.getElementById('carModal').style.display='none';}
+function checkVIN(){var v=document.getElementById('vinInput').value;document.getElementById('vinResult').innerText=v.length===17?'VIN Valid':'VIN must be 17 digits, now '+v.length;}
+function calcFinance(){var p=+document.getElementById('carPrice').value,d=+document.getElementById('downPay').value,m=+document.getElementById('months').value;document.getElementById('financeResult').innerText=p?'Monthly: '+formatPrice(Math.round((p-d)/m)): 'Enter Car Price';}
+function showSection(s){
+  document.getElementById('homeSection').classList.toggle('hidden',s==='login'||s==='subs');
+  document.getElementById('toolsSection').classList.toggle('hidden',s==='login'||s==='subs');
+  document.getElementById('loginSection').classList.toggle('hidden',s!=='login');
+  document.getElementById('subsSection').classList.toggle('hidden',s!=='subs');
+  var target=s==='login'?'loginSection':s==='subs'?'subsSection':'homeSection';
+  document.getElementById(target).scrollIntoView({behavior:'smooth'});
+}
+function showSellForm(){document.getElementById('sellForm').classList.remove('hidden');document.getElementById('sellForm').scrollIntoView({behavior:'smooth'});}
+function registerUser(t){
+  if(t==='Buyer') document.getElementById('buyerMsg').innerText='Buyer Registered!';
+  else document.getElementById('sellerMsg').innerText='Seller Registered!';
+}
+function submitCar(){document.getElementById('sellMsg').innerText='Submitted! Admin will approve.';}
+renderCars(cars);
+</script>
+</body>
+</html>
